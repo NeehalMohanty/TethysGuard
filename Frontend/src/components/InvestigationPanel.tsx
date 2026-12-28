@@ -85,7 +85,7 @@ export function InvestigationPanel({ alert, onUpdate }: { alert: Alert; onUpdate
 
   const disabled = Boolean(saving) || readOnly;
   return <>
-    <section className="panel detail-panel investigation-panel">
+    <section className="panel detail-panel investigation-panel" id="investigation">
       <h2>Investigation workspace</h2>
       <p>Signed in as {user?.username} · {user?.role}. Actions are recorded against your account.</p>
       {readOnly && <p>Viewer access is read-only. An analyst or admin can update this investigation.</p>}

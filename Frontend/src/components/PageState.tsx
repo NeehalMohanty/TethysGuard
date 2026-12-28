@@ -5,6 +5,7 @@ export function LoadingState({ label = "Loading security data" }: { label?: stri
     <div className="page-state" role="status">
       <LoaderCircle className="spin" size={28} />
       <p>{label}</p>
+      <div className="skeleton-stack" aria-hidden="true"><span className="skeleton" /><span className="skeleton" /><span className="skeleton" /></div>
     </div>
   );
 }

@@ -8,6 +8,8 @@ from Backend.correlation import CorrelationContext, correlate_events
 from Backend.database import database_connection
 from Backend.detection import DetectionContext, analyze_event
 from Backend.investigation import record_activity
+from Backend.risk import explain_priority, priority_score
+from Backend.anomaly import detect_anomaly
 from Backend.schemas import AlertStatus, SecurityEventCreate, Severity
 
 
@@ -24,6 +26,7 @@ EVENT_SORT_COLUMNS = {
     "event_type": "event_type",
 }
 ALERT_SORT_COLUMNS = {
+    "priority": "triage_score(risk_score, severity, confidence, detection_source, status, (SELECT COUNT(*) FROM alert_events ae WHERE ae.alert_id = alerts.id))",
     "id": "id",
     "timestamp": "timestamp",
     "severity": (
@@ -64,6 +67,10 @@ def _alert_from_row(
         alert["evidence"] = None
     alert.pop("correlation_key", None)
     alert["related_event_ids"] = related_event_ids or []
+    alert["priority"] = explain_priority(
+        alert.get("risk_score"), alert["severity"], alert.get("confidence"),
+        alert.get("detection_source"), alert["status"], len(alert["related_event_ids"]),
+    )
     return alert
 
 
@@ -231,6 +238,7 @@ def create_security_event(
                 correlation_context,
             )
         )
+        detected_alerts.extend(detect_anomaly(connection, event, event_id, event_time))
         alert_ids: list[int] = []
         grouped_alert_ids: list[int] = []
         alerts_suppressed = 0
@@ -433,6 +441,8 @@ def list_alerts(
     direction = "ASC" if sort_order == "asc" else "DESC"
 
     with database_connection(database_path) as connection:
+        connection.create_function("triage_score", 6, priority_score, deterministic=True)
+        connection.execute("BEGIN")
         total = connection.execute(
             f"SELECT COUNT(*) FROM alerts {where_clause}",
             parameters,

@@ -1,0 +1,17 @@
+.anomaly-page label { display:flex; flex-direction:column; gap:8px; margin:20px 0; font-size:11px; color:var(--muted); }
+.anomaly-page textarea { width:100%; max-width:100%; resize:vertical; padding:16px; font:11px/1.9 var(--font-mono); color:#c6d6ef; background:#081221; border:1px solid var(--line-strong); border-radius:6px; }
+.anomaly-page .baseline-review { flex-direction:row; align-items:flex-start; font-size:11px; }
+.anomaly-page details { margin:18px 0; overflow-wrap:anywhere; }
+.lab-notice { display:flex; align-items:center; gap:12px; padding:13px 17px; border:1px solid #9c7bff33; background:linear-gradient(90deg,#9c7bff0b,transparent); border-radius:7px; margin-bottom:22px; color:#bda7ff; }
+.lab-notice>span { font:8px var(--font-mono); letter-spacing:1px; flex-shrink:0; }.lab-notice p{margin:0;font-size:10px;color:var(--muted)}.lab-notice svg{flex-shrink:0}
+.model-panel { border-top-color:#9c7bff66; }.model-panel .report-icon{border-color:#9c7bff44;background:#9c7bff0a;color:#bda7ff}
+.lab-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.lab-metrics>div{padding:16px;border:1px solid var(--line);border-radius:6px;background:#091626}.lab-metrics small{display:block;font:8px var(--font-mono);letter-spacing:1px;color:var(--muted)}.lab-metrics strong{display:block;font-size:25px;font-weight:500;margin-top:7px;letter-spacing:-.5px;color:#c2b0ff}.lab-metrics .model-enabled{color:var(--healthy);font-size:22px}.novelty-result{margin-top:24px;padding:22px;border:1px solid #9c7bff44;border-radius:7px;background:#9c7bff06}.novelty-result h3{color:#d2c5ff}.novelty-result .lab-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.novelty-result .detail-grid dt{text-transform:capitalize}.training-panel{border-top-color:#4d587c}.preview-panel{border-top-color:#437b91}
+@media(max-width:700px){.lab-notice{flex-wrap:wrap}.lab-notice p{flex-basis:100%}.lab-metrics{grid-template-columns:1fr}.novelty-result{padding:16px}.novelty-result .lab-metrics{grid-template-columns:1fr}.lab-metrics>div{padding:14px}}
+
+.factor-plot > div { display: grid; grid-template-columns: minmax(0,1fr) 2fr auto; gap: 12px; align-items: center; padding: 8px 0; font: 12px var(--font-mono); overflow-wrap: anywhere; }
+.factor-plot meter { width: 100%; accent-color: var(--violet); }
+.factor-plot meter::-webkit-meter-optimum-value { background: var(--violet); }
+.anomaly-page .lab-metrics > div, .anomaly-page textarea { background: var(--bg-secondary); }
+.anomaly-page .lab-metrics small, .lab-notice p, .lab-notice > span { font-size: 12px; }
+.lab-notice { flex-wrap: wrap; border-color: var(--line); background: var(--bg-secondary); }
+.anomaly-page pre { white-space: pre-wrap; overflow-wrap: anywhere; }

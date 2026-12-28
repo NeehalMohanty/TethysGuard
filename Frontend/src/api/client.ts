@@ -13,6 +13,8 @@ import type {
   User,
   Role,
   Session,
+  AnomalyModel,
+  AnomalyPreview,
 } from "./types";
 
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
@@ -77,6 +79,17 @@ async function sessionRequest(path: string, init?: RequestInit) {
 }
 
 export const api = {
+  health: () => request<{status: string; database: string}>("/health", { signal: AbortSignal.timeout(5000) }),
+  anomalyModel: () => request<{model: AnomalyModel | null}>("/api/anomaly/model"),
+  trainAnomaly: (event_ids: number[]) => request<{model: AnomalyModel}>("/api/anomaly/train", {
+    method: "POST", body: JSON.stringify({event_ids, reviewed_benign: true}),
+  }),
+  switchAnomaly: (model_id: number, enabled: boolean) => request<{model: AnomalyModel}>("/api/anomaly/model", {
+    method: "PATCH", body: JSON.stringify({model_id, enabled}),
+  }),
+  previewAnomaly: (event: Record<string, unknown>) => request<AnomalyPreview>("/api/anomaly/preview", {
+    method: "POST", body: JSON.stringify(event),
+  }),
   me: () => sessionRequest("/api/auth/me"),
   login: (username: string, password: string) => sessionRequest("/api/auth/login", {
     method: "POST", body: JSON.stringify({ username, password }),

@@ -34,7 +34,7 @@ def _get_cors_origins() -> tuple[str, ...]:
 class Settings:
     session_cookie_secure: bool = _environment("TETHYSGUARD_COOKIE_SECURE", "false").lower() == "true"
     app_name: str = _environment("TETHYSGUARD_APP_NAME", "TethysGuard API")
-    app_version: str = _environment("TETHYSGUARD_APP_VERSION", "0.6.0")
+    app_version: str = _environment("TETHYSGUARD_APP_VERSION", "1.0.0")
     app_description: str = "Cybersecurity monitoring and threat detection platform"
     database_path: Path = Path(
         _environment("TETHYSGUARD_DATABASE_PATH", str(_default_database_path()))

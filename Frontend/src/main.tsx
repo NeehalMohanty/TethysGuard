@@ -6,7 +6,7 @@ import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={window.location.pathname.startsWith("/app/") ? "/app" : "/"}>
       <App />
     </BrowserRouter>
   </StrictMode>,

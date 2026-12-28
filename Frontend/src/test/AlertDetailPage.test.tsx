@@ -19,6 +19,15 @@ beforeEach(() => {
   vi.mocked(api.timeline).mockResolvedValue({count: 0, total: 0, limit: 25, offset: 0, activities: []});
 });
 function mount() { render(<MemoryRouter initialEntries={["/alerts/1"]}><Routes><Route path="/alerts/:alertId" element={<AlertDetailPage />} /></Routes></MemoryRouter>); }
+it("explains triage priority separately from detection risk", async () => {
+  vi.mocked(api.alert).mockResolvedValue({...alert, priority: {
+    policy: "triage-v1", score: 70, label: "high", factors: {detection_risk: 51, linked_evidence: 2},
+  }});
+  mount();
+  await screen.findByRole("heading", {name: "Triage priority: 70/100 · High"});
+  expect(screen.getByText(/not a probability of compromise/)).toBeInTheDocument();
+  expect(screen.getByText("51.0 points")).toBeInTheDocument();
+});
 function livePage(revision: number) {
   return <LiveContext.Provider value={{revision, status: "Live", reconnect: vi.fn()}}>
     <MemoryRouter initialEntries={["/alerts/1"]}><Routes><Route path="/alerts/:alertId" element={<AlertDetailPage />} /></Routes></MemoryRouter>

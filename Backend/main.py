@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 
 from Backend.config import settings
 from Backend.database import initialize_database
-from Backend.routes import alerts, auth, dashboard, events, ingestion, system
+from Backend.routes import alerts, anomaly, auth, dashboard, events, ingestion, system
 from Backend.auth import current_user, require_roles
 from Backend.live import LiveConnections, router as live_router
 
@@ -103,6 +103,7 @@ def create_app(database_path: Path | str | None = None) -> FastAPI:
     application.include_router(system.router)
     application.include_router(auth.router)
     application.include_router(live_router)
+    application.include_router(anomaly.router)
     application.include_router(events.router, dependencies=[Depends(current_user)])
     application.include_router(ingestion.router, dependencies=[Depends(require_roles("admin"))])
     application.include_router(alerts.router, dependencies=[Depends(current_user)])

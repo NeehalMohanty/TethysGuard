@@ -123,6 +123,86 @@ account-disable revocation, and cross-tab logout. The existing development datab
 - Concurrent saves remain last-write-wins. Drafts are not persisted across reloads or sign-out.
 - Account management screens still require manual reload after remote account changes.
 
-Next: Phase 11 advanced risk scoring.
+Phases 11–13 are recorded below.
 
 Suggested Phase 10 commit: `feat: add authenticated live SOC monitoring`
+
+## Phase 11 — Explainable risk prioritization
+
+Added triage-v1 scoring, priority-before-pagination sorting, queue controls and per-factor explanations.
+Scores combine original risk, severity, confidence, bounded evidence growth and correlation.
+Historical risk stays unchanged; resolution/reopening affects current queue priority only.
+Regression tests cover score bounds, legacy/missing confidence, ordering, evidence changes and workflow.
+
+## Phase 12 — Optional statistical-learning anomaly detection
+
+Added a dependency-free categorical novelty model using reviewed event-type/host/username frequencies.
+Admin training and model-ID-guarded activation are audited; models start disabled and retain provenance.
+Analysts/admins can preview without writing telemetry. Viewers can read metadata, not change models.
+When enabled, new-event novelty alerts join the existing transactional detection/grouping/live pipeline.
+Existing rules and correlation are preserved. No pickle uploads, automatic retraining or maliciousness claims.
+
+Synthetic evaluation: 80 training observations, 38 held-out observations. Combined event rules and novelty:
+10 true positives, 4 false positives, 20 true negatives, 4 false negatives. Precision/recall: 0.7143 each.
+These are toy-case results, not a representative real-world benchmark; see docs/ARCHITECTURE.md.
+
+## Phase 13 — Portfolio polish and release preparation
+
+Added docs/DEMO.md, docs/ARCHITECTURE.md, docs/RELEASE.md, SECURITY.md, synthetic screenshots,
+an exclusive-create demo database generator, and a read-only, commit-pinned GitHub Actions workflow.
+Aligned application/frontend version metadata to 1.0.0 and clarified environment variable setup.
+Fixed mobile navigation wrapping and styled the anomaly controls.
+
+Validation is recorded in docs/RELEASE.md. Existing development data was not modified.
+Targeted patch updates addressed reported Vite, Vitest, source-map-js, undici and zod advisories.
+The audit still reports 12 moderate development-tool dependency findings rooted in minimatch;
+no incompatible override or forced major dependency change was applied.
+
+Roadmap status: v1 features and local portfolio materials implemented. Commit/push/merge and hosted CI
+await explicit authorization/execution. Public deployment, production hardening, and the documented
+development-tool advisory follow-up remain outside the completed local feature milestone.
+
+Suggested commits:
+- `feat: add explainable alert prioritization`
+- `feat: add opt-in categorical anomaly detection`
+- `docs: finish v1 demo, verification and portfolio materials`
+
+## V2 — SOC frontend redesign
+
+Redesigned the login, navigation, overview, alert investigations, event browser,
+account screens and anomaly lab. Added shared theme tokens, panel/metric/evidence
+components, reduced-motion support and independently checked API health.
+Existing authentication, authorization, CSRF handling, live refresh, filters,
+pagination and investigation drafts remain integrated with the existing backend.
+
+Overview analytics distinguish global totals from the latest 100 records. Unknown
+scores remain unknown; technique mappings are not presented as coverage percentages.
+No new dependencies, backend redesign, database migration, commit or push for V2.
+Earlier Phase 11–13 changes remain in the working tree.
+
+Validation: frontend build/lint passed; 49 frontend tests and 126 backend tests passed.
+Local Edge checks covered login/password visibility, all routes, health failure,
+desktop/tablet/phone layouts, investigation status saves and restoration, draft
+retention, and real anomaly preview. No runtime errors were found in the route sweep.
+Keyboard focus reached the skip link; reduced-motion mode reported zero running
+CSS animations. Screenshots are in docs/screenshots/v2 and use synthetic records.
+One initial interaction-check locator timed out after a textarea value changed;
+repeating with its stable placeholder verified that the draft remained intact.
+The synthetic alert's original open status was restored; its audit history records
+the verification changes. The existing project database was not used for this check.
+
+See docs/FRONTEND_V2_GUIDE.md for the file map, architecture walkthrough, five
+exercises, five interview questions, customization and build/test commands.
+Cross-browser, formal screen-reader and production deployment testing remain open.
+Previously documented development-tool advisories remain unchanged.
+
+Suggested commit when approved: `feat: redesign TethysGuard SOC frontend`
+
+## Deep Ocean refinement
+
+Updated the workspace, overview, event inspection, alert evidence, model contribution display and login.
+Added loopback hosting, Windows shortcuts, graceful shutdown and authenticated synthetic ingestion.
+Validation passed 49 frontend and 126 backend tests. See [the operator guide](docs/OCEAN.md) for
+browser findings, comparison shots, limitations and study prompts.
+
+Suggested commit after review — feat: refine Deep Ocean workspace and add local demo launcher

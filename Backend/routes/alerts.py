@@ -42,7 +42,7 @@ def get_alerts(
     start_time: datetime | None = None,
     end_time: datetime | None = None,
     search: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
-    sort_by: Literal["id", "timestamp", "severity", "status", "title"] = "id",
+    sort_by: Literal["id", "timestamp", "severity", "status", "title", "priority"] = "id",
     sort_order: Literal["asc", "desc"] = "desc",
 ) -> dict[str, Any]:
     validate_date_range(start_time, end_time)

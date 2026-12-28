@@ -69,7 +69,15 @@ class AlertRelatedEvent(SecurityEvent):
     relationship: Literal["trigger", "related", "grouped"]
 
 
+class AlertPriority(APIModel):
+    policy: str
+    score: int = Field(ge=0, le=100)
+    label: Literal["closed", "urgent", "high", "medium", "low"]
+    factors: dict[str, float]
+
+
 class Alert(APIModel):
+    priority: AlertPriority | None = None
     assigned_to: str | None = None
     resolution: Literal["false_positive"] | None = None
     id: int
