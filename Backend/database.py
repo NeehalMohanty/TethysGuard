@@ -61,6 +61,16 @@ def initialize_database(database_path: Path | str | None = None) -> None:
         """)
         connection.execute("CREATE INDEX IF NOT EXISTS idx_login_time ON login_attempts(attempted_at)")
         connection.execute("""
+            CREATE TABLE IF NOT EXISTS anomaly_models (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                model_json TEXT NOT NULL,
+                training_ids TEXT NOT NULL,
+                trained_at TEXT NOT NULL,
+                trained_by INTEGER NOT NULL REFERENCES users(id),
+                enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0, 1))
+            )
+        """)
+        connection.execute("""
             CREATE TABLE IF NOT EXISTS account_audit (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 actor_user_id INTEGER REFERENCES users(id),

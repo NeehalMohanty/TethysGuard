@@ -11,6 +11,7 @@ import { UsersPage } from "./pages/UsersPage";
 import { AccountPage } from "./pages/AccountPage";
 import { ErrorState } from "./components/PageState";
 import { LiveProvider } from "./live/LiveProvider";
+import { AnomalyPage } from "./pages/AnomalyPage";
 
 export default function App() {
   return <AuthProvider><AuthenticatedApp /></AuthProvider>;
@@ -28,6 +29,7 @@ function AuthenticatedApp() {
         <Route path="alerts" element={<AlertsPage />} />
         <Route path="alerts/:alertId" element={<AlertDetailPage />} />
         <Route path="events" element={<EventsPage />} />
+        <Route path="anomaly" element={<AnomalyPage />} />
         <Route path="users" element={<UsersPage />} />
         <Route path="account" element={<AccountPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

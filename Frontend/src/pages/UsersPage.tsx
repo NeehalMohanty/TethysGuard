@@ -43,7 +43,7 @@ export function UsersPage() {
     finally { setBusy(false); }
   }
   if (user?.role !== "admin") return <ErrorState message="Only admins can manage accounts." />;
-  return <div className="page"><h1>User management</h1>
+  return <div className="page"><header className="page-header"><div><p className="eyebrow">ADMINISTRATION / ACCESS CONTROL</p><h1>User management</h1><p>The right access, for the right role. Account changes revoke existing sessions.</p></div><span className="record-count">Admin workspace</span></header>
     <section className="panel detail-panel account-panel"><h2>Create account</h2>
       <p>Viewer: read-only. Analyst: investigations. Admin: investigations, user management, and telemetry imports.</p>
       <form onSubmit={event => void create(event)}><fieldset disabled={busy}>

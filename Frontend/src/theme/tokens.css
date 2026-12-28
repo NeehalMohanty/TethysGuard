@@ -1,0 +1,23 @@
+:root {
+  --bg: #080F19;
+  --bg-secondary: #0B1623;
+  --surface: #101C2B;
+  --elevated: #192A3B;
+  --cyan: #55D5E5;
+  --blue: #79A8DA;
+  --violet: #818CF8;
+  --text: #EDF4FA;
+  --muted: #9BB1C3;
+  --line: #263747;
+  --line-strong: #40576B;
+  --critical: #EF5265;
+  --high: #F29B58;
+  --medium: #DDB044;
+  --low: #79A8DA;
+  --healthy: #32C99A;
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --duration: 180ms;
+}

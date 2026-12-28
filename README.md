@@ -1,6 +1,20 @@
 # TethysGuard
 
+**V2 frontend:** redesigned command center, login, investigations and anomaly lab using the existing APIs.
+[Frontend learning guide](docs/FRONTEND_V2_GUIDE.md) covers architecture, customization, exercises and verification.
+
+![V2 overview using synthetic demo records](docs/screenshots/v2/overview.png)
+
 TethysGuard is a cybersecurity monitoring and threat-detection platform built as a practical SOC portfolio project. The current backend receives security events, stores them in SQLite, applies explainable detection rules, creates alerts, and supports a basic analyst workflow.
+
+**v1 portfolio implementation:** Phases 1–13 are implemented locally, including explainable
+triage priority and optional statistical anomaly detection. This is a local educational SOC,
+not a production security service. Publishing/merging the release and running GitHub CI are separate steps.
+
+[Demo walkthrough](docs/DEMO.md) · [Architecture and model evaluation](docs/ARCHITECTURE.md) ·
+[Security boundaries](SECURITY.md) · [Release checks](docs/RELEASE.md) · [Progress](PROGRESS.md)
+
+![Synthetic SOC overview](docs/screenshots/overview.png)
 
 ## Current features
 
@@ -28,6 +42,8 @@ TethysGuard is a cybersecurity monitoring and threat-detection platform built as
 - Viewer, analyst, and admin permissions enforced by the API
 - Admin account creation, role changes, and disabling; account-linked investigation history
 - Authenticated live monitoring with reconnect/resync and draft-safe investigation refresh
+- Explained triage priority, evidence-aware ranking, and priority-sorted alert queues
+- Optional reviewed-baseline novelty model, admin controls, safe preview, and provenance-linked alerts
 
 ## Project structure
 
@@ -158,6 +174,10 @@ Existing installations retain access to their original database: if `Backend/tet
 | `GET` | `/api/alerts/{alert_id}/timeline` | Retrieve paginated investigation activity |
 | `GET` | `/api/dashboard/stats` | Retrieve dashboard statistics |
 | `GET` | `/api/live/stream` | Authenticated SSE invalidations (all three roles) |
+| `GET` | `/api/anomaly/model` | Current model metadata (all signed-in roles) |
+| `POST` | `/api/anomaly/train` | Train from 20–500 reviewed benign event IDs (admin) |
+| `PATCH` | `/api/anomaly/model` | Enable/disable current model with model-ID precondition (admin) |
+| `POST` | `/api/anomaly/preview` | Score validated event JSON without storing it (analyst/admin) |
 | `POST` | `/api/auth/login` | Sign in and set the session cookie |
 | `GET` | `/api/auth/me` | Current account and session CSRF token |
 | `POST` | `/api/auth/logout` | Revoke the current session |
@@ -300,7 +320,30 @@ See [PROGRESS.md](PROGRESS.md) for ingestion limitations and development progres
 - Filters, pagination, note drafts, and unsaved workflow selections survive background refreshes
 - Regression coverage for delivery, rollback, permissions, reconnects, cleanup, and draft preservation
 
-Next: Phase 11 advanced risk scoring.
+### Phase 11 - Explainable risk prioritization
+
+- Versioned triage policy combines original risk, severity, confidence, linked evidence and correlation.
+- Original detection scores remain intact. Resolved alerts receive zero queue priority; reopening recalculates.
+- Priority sorting happens before pagination; the investigation screen explains every contribution.
+- Highest priority is the default Alerts ordering; Newest first remains available.
+
+### Phase 12 - Optional statistical-learning anomaly detection
+
+- Trains a categorical novelty baseline from explicitly reviewed, existing benign events.
+- Admin training/activation, analyst preview, viewer metadata access; all enforced by the backend.
+- Models start disabled; rule and correlation detections continue independently.
+- New novelty alerts carry model provenance and explanations, not invented confidence/MITRE classifications.
+- Reproducible held-out synthetic evaluation documents false positives and false negatives.
+
+### Phase 13 - Portfolio polish and release preparation
+
+- Safe isolated demo generator, walkthrough, synthetic screenshots, architecture and security documentation.
+- Backend/frontend version metadata aligned to 1.0.0; environment setup clarified.
+- Regression tests, pinned read-only GitHub Actions workflow, dependency audits and targeted security patches.
+- Mobile navigation overflow fixed and anomaly forms styled.
+
+The planned v1 feature roadmap is implemented. Remote CI, merge/tag/release, external hosting,
+and broader production hardening are not claimed complete. See [release checks](docs/RELEASE.md).
 
 ## Run the SOC dashboard
 
@@ -480,3 +523,9 @@ Each request selects one `source` and supplies 1–100 `records`:
 Responses contain `received`, `accepted`, `rejected`, `results`, and `errors`. Each result or error identifies the original zero-based record `index`. Accepted results include event IDs, new alert IDs, and suppression/grouping details. Malformed records are rejected without storing them, while valid records continue. A valid envelope returns HTTP 200 even when every record is rejected; invalid envelopes return 422.
 
 The existing request-size limit still applies (16 KiB by default), so split larger batches even when they contain fewer than 100 records. Events use arrival timestamps: submitting old logs together can produce correlation alerts that would not reflect their original timing. Each accepted event commits independently; a database failure returns 500 and earlier records may already be stored. Retrying records creates new events, although matching active alerts can be suppressed. Authentication is required, but replay/idempotency protection is still future work.
+
+## Deep Ocean desktop workspace
+
+On Windows open TethysGuard.cmd, then use Stop.cmd to end the session.
+For a separate lab open Demo.cmd and explicitly run SubmitDemo.cmd.
+See [setup, screenshots and technical ownership guide](docs/OCEAN.md).

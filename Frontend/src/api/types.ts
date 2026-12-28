@@ -1,6 +1,6 @@
 export type Severity = "low" | "medium" | "high" | "critical";
 export type AlertStatus = "open" | "investigating" | "resolved";
-export type DetectionSource = "rule" | "correlation";
+export type DetectionSource = "rule" | "correlation" | "anomaly";
 
 export interface SecurityEvent {
   id: number;
@@ -19,6 +19,7 @@ export interface RelatedSecurityEvent extends SecurityEvent {
 }
 
 export interface Alert {
+  priority?: { policy: string; score: number; label: string; factors: Record<string, number> } | null;
   assigned_to: string | null;
   resolution: "false_positive" | null;
   id: number;
@@ -114,4 +115,13 @@ export interface User {
 export interface Session {
   user: User;
   csrf_token: string;
+}
+
+export interface AnomalyModel {
+  id: number; algorithm: string; enabled: boolean; sample_count: number;
+  threshold: number; trained_at: string; trained_by: number; training_event_ids: number[];
+}
+export interface AnomalyPreview {
+  model_id: number; score: number; threshold: number; unusual: boolean;
+  factors: Record<string, number>; unseen_features: string[];
 }

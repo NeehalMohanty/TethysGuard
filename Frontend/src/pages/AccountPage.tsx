@@ -18,7 +18,7 @@ export function AccountPage() {
     catch (reason) { setError(reason instanceof Error ? reason.message : "Unable to change password"); }
     finally { setBusy(false); }
   }
-  return <div className="page"><h1>Your account</h1><section className="panel detail-panel account-panel">
+  return <div className="page"><header className="page-header"><div><p className="eyebrow">WORKSPACE / IDENTITY</p><h1>Your account</h1><p>Manage your credentials and protect access to your workspace.</p></div></header><section className="panel detail-panel account-panel">
     <p>{user?.username} · {user?.role}</p><h2>Change password</h2>
     <p>Use 15–128 characters. This signs you out on every device.</p>
     <form onSubmit={event => void submit(event)}><fieldset disabled={busy}>
